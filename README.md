@@ -3,29 +3,7 @@
 This is a [ZMK module](https://zmk.dev/docs/features/modules) that provides custom status screen support for the [Prospector](https://github.com/carrefinho/prospector) display dongle.
 
 ![Four status screen layouts for Prospector](docs/images/status-screen-update-hero.png)
-
-> [!IMPORTANT]
-> This branch is a work-in-progress and is only compatible with the Zephyr 4.1 version of ZMK (current main).
-
-## Table of Contents
-
-- [Features](#features)
-- [Installation](#installation)
-- [Status Screens](#status-screens)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Troubleshooting](#troubleshooting)
-- [Known Issues](#known-issues)
-- [To-Do](#to-do)
-
-## Features
-
-- Four status screen layouts to choose from
-- Active layer display
-- Peripheral battery status
-- BLE profile and output indicator
-- Active modifier display
-- Caps word indicator
+> [!IMPORTANT] This branch is a work-in-progress and is only compatible with the Zephyr 4.1 version of ZMK (current main). ## Table of Contents - [Features](#features) - [Installation](#installation) - [Status Screens](#status-screens) - [Usage](#usage) - [Configuration](#configuration) - [Troubleshooting](#troubleshooting) - [Known Issues](#known-issues) - [To-Do](#to-do) ## Features - Four status screen layouts to choose from - Active layer display - Peripheral battery status - BLE profile and output indicator - Active modifier display - Caps word indicator
 
 ## Installation
 
@@ -94,12 +72,19 @@ keymap {
 ## Configuration
 
 To customize, add config options to your `.conf` file:
+
 ```ini
 CONFIG_PROSPECTOR_USE_AMBIENT_LIGHT_SENSOR=n
 CONFIG_PROSPECTOR_FIXED_BRIGHTNESS=80
+CONFIG_PROSPECTOR_DISPLAY_SLEEP_ENABLE=y
+CONFIG_PROSPECTOR_DISPLAY_IDLE_TIMEOUT_MS=30000
+# Optional: put display controller into sleep
+# CONFIG_PM_DEVICE=y
+# CONFIG_PROSPECTOR_DISPLAY_SLEEP_USE_PM=y
 ```
 
 ### General
+
 | Name | Description | Default |
 | ---- | ----------- | ------- |
 | `CONFIG_PROSPECTOR_ROTATE_DISPLAY_180` | Rotate the display 180 degrees | n |
@@ -108,6 +93,7 @@ CONFIG_PROSPECTOR_FIXED_BRIGHTNESS=80
 | `CONFIG_PROSPECTOR_LAYER_NAME_UPPERCASE` | Convert layer names to uppercase (Operator and Radii only) | y |
 
 ### Modifiers
+
 | Name | Description | Default |
 | ---- | ----------- | ------- |
 | `CONFIG_PROSPECTOR_SHOW_MODIFIERS` | Display modifier key indicators | y |
@@ -115,11 +101,19 @@ CONFIG_PROSPECTOR_FIXED_BRIGHTNESS=80
 | `CONFIG_PROSPECTOR_MODIFIER_ORDER` | Order of modifiers: G=GUI, A=Alt, C=Ctrl, S=Shift | "GACS" |
 
 ### Field-specific
+
 | Name | Description | Default |
 | ---- | ----------- | ------- |
 | `CONFIG_PROSPECTOR_ANIMATION_WPM_REFERENCE` | WPM value at which animation reaches max speed | 70 |
 | `CONFIG_PROSPECTOR_ANIMATION_INTENSITY_DECAY_SEC` | Seconds for lines to fade out after typing stops | 30 |
 | `CONFIG_PROSPECTOR_ANIMATION_FLOW_DECAY_SEC` | Seconds for line directions and length to settle | 300 |
+
+### Display
+
+| Name | Description | Default |
+| `CONFIG_PROSPECTOR_DISPLAY_SLEEP_ENABLE`          | Turn off display and backlight on idle                                    | n            |
+| `CONFIG_PROSPECTOR_DISPLAY_IDLE_TIMEOUT_MS`       | Idle timeout before turning display off (ms)                              | 30000        |
+| `CONFIG_PROSPECTOR_DISPLAY_SLEEP_USE_PM`          | Use Zephyr PM to suspend display controller (requires `CONFIG_PM_DEVICE`) | n            |
 
 ## Troubleshooting
 
@@ -133,7 +127,7 @@ CONFIG_LV_Z_VDB_SIZE=25
 
 ## Known Issues
 
-- One peripheral may fail to register key presses after connecting to the dongle; reset the affected peripheral to fix. https://github.com/zmkfirmware/zmk/issues/3156
+- One peripheral may fail to register key presses after connecting to the dongle; reset the affected peripheral to fix. <https://github.com/zmkfirmware/zmk/issues/3156>
 - Operator, Radii: battery display only supports up to three peripherals
 
 ## To-Do
