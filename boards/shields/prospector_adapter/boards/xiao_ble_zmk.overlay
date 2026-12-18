@@ -99,6 +99,13 @@ disp_spi: &spi3 {
        reg = <0x39>;
        int-gpios = <&xiao_d 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
    };
+
+   touch: cst816s@15 {
+       compatible = "hynitron,cst816s";
+       reg = <0x15>;
+       irq-gpios = <&xiao_d 1 GPIO_ACTIVE_LOW>;   /* swap with rst if INT is on D0 */
+       rst-gpios = <&xiao_d 0 GPIO_ACTIVE_LOW>;
+   };
 };
 
 &pwm1 {
