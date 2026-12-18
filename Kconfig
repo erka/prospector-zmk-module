@@ -94,3 +94,8 @@ config PROSPECTOR_DISPLAY_SLEEP_USE_PM
     bool "Use Zephyr PM to suspend the display (SLEEP_IN)"
     default n
     depends on PROSPECTOR_DISPLAY_SLEEP_ENABLE && PM_DEVICE
+
+config PROSPECTOR_TOUCH_DEBOUNCE_MS
+    int "Minimum delay between touch display toggles in ms"
+    default 300
+    range 0 5000
